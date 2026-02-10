@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Hoi Cho Tet</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #222; color: #fff; }
+        .card { background: #333; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 5px solid gold; }
+        button { padding: 10px; background: gold; border: none; border-radius: 5px; cursor: pointer; }
+        .cheat-btn { background: #ff4444; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Quản lý Hội Chợ</h1>
+    <div class="card">
+        <h3>Thống kê tài chính</h3>
+        <p>Tổng phiên chơi: <span id="sess">0</span></p>
+        <p>Tổng Lãi/Lỗ: <span id="profit">0</span> VNĐ</p>
+    </div>
+    
+    <div class="card">
+        <h3>Chế độ Ăn gian</h3>
+        <button class="cheat-btn" onclick="setCheat(1.2)">Giây cao su (1s = 1.2s thực)</button>
+        <button onclick="setCheat(1.0)">Bình thường</button>
+    </div>
+
+    <div class="card">
+        <h3>Cài đặt quà Checkpoint</h3>
+        Mốc 1: <input type="number" id="cp0" value="5000"> <br>
+        Mốc 5: <input type="number" id="cp4" value="100000">
+    </div>
+
+    <script>
+        function updateStats() {
+            fetch('/getStats').then(res => res.json()).then(data => {
+                document.getElementById('sess').innerText = data.sessions;
+                document.getElementById('profit').innerText = data.profit;
+            });
+        }
+        setInterval(updateStats, 2000);
+    </script>
+</body>
+</html>
